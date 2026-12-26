@@ -58,6 +58,8 @@ It is geared toward experienced macOS developers who want to extend or refactor 
 - Kind strings are centralized in `FileItem.kindDescription`.
 - Metadata columns (column menu > More…): add a case to `FileMetadataField` and fill it in
   `FileMetadataReader`; `FileMetadataStore` caches values. Never open files that aren't downloaded.
+- City, State and Country come from `PlaceNames` (offline, `Resources/PlaceNames.bin`). Update the data with
+  `scripts/build-place-names.py`.
 - Tags are cached in `FileTagManager`; call `invalidateCache(for:)` on tag changes.
 
 ## Quick Look

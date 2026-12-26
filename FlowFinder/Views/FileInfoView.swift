@@ -888,17 +888,7 @@ struct MediaMetadata {
             let finalLat = lat * latSign
             let finalLon = lon * lonSign
 
-            let latDir = finalLat >= 0 ? "N" : "S"
-            let lonDir = finalLon >= 0 ? "E" : "W"
-
-            locationInfo.append(("Coordinates", String(format: "%.6f°%@, %.6f°%@",
-                abs(finalLat), latDir, abs(finalLon), lonDir)))
-
-            // DMS format
-            if let latDMS = MediaInfoFormatting.degreesMinutesSeconds(abs(finalLat)),
-               let lonDMS = MediaInfoFormatting.degreesMinutesSeconds(abs(finalLon)) {
-                locationInfo.append(("Position", "\(latDMS)\(latDir) \(lonDMS)\(lonDir)"))
-            }
+            addCoordinates(latitude: finalLat, longitude: finalLon)
         }
 
         if let altitude = gps[kCGImagePropertyGPSAltitude as String] as? Double {
@@ -923,6 +913,24 @@ struct MediaMetadata {
         }
         if let datestamp = gps[kCGImagePropertyGPSDateStamp as String] as? String {
             locationInfo.append(("GPS Date", datestamp))
+        }
+    }
+
+    /// The place's name (looked up offline) and the coordinates.
+    private mutating func addCoordinates(latitude: Double, longitude: Double) {
+        if let place = PlaceNames.shared?.place(latitude: latitude, longitude: longitude)?.description {
+            locationInfo.append(("Place", place))
+        }
+
+        let latDir = latitude >= 0 ? "N" : "S"
+        let lonDir = longitude >= 0 ? "E" : "W"
+        locationInfo.append(("Coordinates", String(format: "%.6f°%@, %.6f°%@",
+            abs(latitude), latDir, abs(longitude), lonDir)))
+
+        // DMS format
+        if let latDMS = MediaInfoFormatting.degreesMinutesSeconds(abs(latitude)),
+           let lonDMS = MediaInfoFormatting.degreesMinutesSeconds(abs(longitude)) {
+            locationInfo.append(("Position", "\(latDMS)\(latDir) \(lonDMS)\(lonDir)"))
         }
     }
 
@@ -1081,7 +1089,17 @@ struct MediaMetadata {
             case "software", AVMetadataKey.commonKeySoftware.rawValue:
                 cameraInfo.append(("Software", value))
             case "location", AVMetadataKey.commonKeyLocation.rawValue:
-                locationInfo.append(("Location", value))
+                // Movies can store it twice (QuickTime metadata and user data)
+                guard locationInfo.isEmpty else { break }
+                if let position = FileMetadataReader.parseISO6709(value),
+                   abs(position.latitude) <= 90, abs(position.longitude) <= 180 {
+                    addCoordinates(latitude: position.latitude, longitude: position.longitude)
+                    if let altitude = position.altitude {
+                        locationInfo.append(("Altitude", String(format: "%.1f m", altitude)))
+                    }
+                } else {
+                    locationInfo.append(("Location", value))
+                }
             default:
                 break
             }

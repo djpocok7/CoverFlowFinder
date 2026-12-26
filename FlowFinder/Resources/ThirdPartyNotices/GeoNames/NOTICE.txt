@@ -1,0 +1,8 @@
+Place names (PlaceNames.bin)
+Data from GeoNames, https://www.geonames.org
+Licensed under the Creative Commons Attribution 4.0 License,
+https://creativecommons.org/licenses/by/4.0/
+
+Changes: reduced to the coordinates, population, name, state or province and country of
+populated places (cities1000, admin1CodesASCII and countryInfo, December 2026), without city
+districts and abandoned places, and converted to a binary format by scripts/build-place-names.py.

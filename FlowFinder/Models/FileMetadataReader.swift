@@ -29,6 +29,7 @@ enum FileMetadataReader {
             }
         }
         readSpotlight(url, isImage: type?.conforms(to: .image) == true, into: &values)
+        addPlaceNames(to: &values)
         return values
     }
 
@@ -432,6 +433,21 @@ enum FileMetadataReader {
         spotlight[.language] = text(kMDItemLanguages)
 
         values.merge(spotlight) { fromFile, _ in fromFile }
+    }
+
+    // MARK: - Place names
+
+    /// Names the place of the coordinates, looked up offline. A file that names its own city keeps
+    /// all its names: mixing in looked-up ones could contradict them.
+    private static func addPlaceNames(to values: inout Values) {
+        guard values[.city] == nil,
+              case .number(let latitude)? = values[.latitude]?.sortKey,
+              case .number(let longitude)? = values[.longitude]?.sortKey,
+              let place = PlaceNames.shared?.place(latitude: latitude, longitude: longitude) else { return }
+        if let country = values[.country]?.text, country != place.country { return }
+        values[.city] = FileMetadataValue(text: place.city)
+        values[.state] = values[.state] ?? FileMetadataValue(text: place.state)
+        values[.country] = FileMetadataValue(text: place.country)
     }
 
     // MARK: - Shared formatting

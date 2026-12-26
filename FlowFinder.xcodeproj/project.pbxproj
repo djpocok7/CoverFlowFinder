@@ -53,6 +53,8 @@
 		B70000000000000000000001 /* SevenZipKit in Frameworks */ = {isa = PBXBuildFile; fileRef = B70000000000000000000008; };
 		B70000000000000000000002 /* SevenZipKit in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B70000000000000000000008; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		B70000000000000000000003 /* SevenZipArchiveBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = B70000000000000000000004; };
+		A10000F4001 /* PlaceNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000F4000 /* PlaceNames.swift */; };
+		A10000F5001 /* PlaceNames.bin in Resources */ = {isa = PBXBuildFile; fileRef = A10000F5000 /* PlaceNames.bin */; };
 		B7000000000000000000000D /* ThirdPartyNotices in Resources */ = {isa = PBXBuildFile; fileRef = B7000000000000000000000C; };
 /* End PBXBuildFile section */
 
@@ -104,6 +106,8 @@
 		A100003B000 /* CheckForUpdatesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckForUpdatesView.swift; sourceTree = "<group>"; };
 		B70000000000000000000004 /* SevenZipArchiveBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SevenZipArchiveBackend.swift; sourceTree = "<group>"; };
 		B70000000000000000000005 /* SevenZip.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Vendor/SevenZip/Mac/SevenZip.xcodeproj; sourceTree = "<group>"; };
+		A10000F4000 /* PlaceNames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceNames.swift; sourceTree = "<group>"; };
+		A10000F5000 /* PlaceNames.bin */ = {isa = PBXFileReference; lastKnownFileType = file; name = PlaceNames.bin; path = Resources/PlaceNames.bin; sourceTree = "<group>"; };
 		B7000000000000000000000C /* ThirdPartyNotices */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Resources/ThirdPartyNotices; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -154,6 +158,7 @@
 				A1000033000 /* FlowFinder.icon */,
 				A100000B000 /* Info.plist */,
 				A100000C000 /* FlowFinder.entitlements */,
+				A10000F5000 /* PlaceNames.bin */,
 				B7000000000000000000000C /* ThirdPartyNotices */,
 			);
 			path = FlowFinder;
@@ -180,6 +185,7 @@
 				A10000F2000 /* FileMetadataReader.swift */,
 				A10000F3000 /* FileMetadataStore.swift */,
 				A100002D000 /* PerFolderColumnState.swift */,
+				A10000F4000 /* PlaceNames.swift */,
 				A1000024000 /* ThumbnailCacheManager.swift */,
 				A100002E000 /* UIConstants.swift */,
 				A1000036000 /* OpenWithMenuBuilder.swift */,
@@ -306,6 +312,7 @@
 			files = (
 				A100000A001 /* Assets.xcassets in Resources */,
 				A1000033001 /* FlowFinder.icon in Resources */,
+				A10000F5001 /* PlaceNames.bin in Resources */,
 				B7000000000000000000000D /* ThirdPartyNotices in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -352,6 +359,7 @@
 				A10000F2001 /* FileMetadataReader.swift in Sources */,
 				A10000F3001 /* FileMetadataStore.swift in Sources */,
 				A100002D001 /* PerFolderColumnState.swift in Sources */,
+				A10000F4001 /* PlaceNames.swift in Sources */,
 				A100002E001 /* UIConstants.swift in Sources */,
 				A100002F001 /* DropHelper.swift in Sources */,
 				A1000030001 /* ViewModifiers.swift in Sources */,

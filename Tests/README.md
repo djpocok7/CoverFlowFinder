@@ -14,6 +14,6 @@ The archive regression uses generated fixtures plus the attributed RAR fixtures 
 
 Creation tests cover ZIP and 7z round trips, literal wildcard / Unicode names, recursive and empty folders, stored links, single and multiple selections, numbered existing-archive collisions, overlapping selections, rejection and cancellation cleanup, original-file preservation, Undo / Redo, and frozen production command targets.
 
-The metadata column regression covers saved layouts, sorting, reading generated photos and movies, list cells, the More… menu, and files changing on disk.
+The metadata column regression covers saved layouts, sorting, reading generated photos and movies, offline place names, list cells, the More… menu, and files changing on disk.
 
 The command regression protects existing selection and menu routing behavior, plus compression from a focused filter field followed by an immediate Trash command for both ZIP and 7z. It briefly opens a private test window and redirects Trash operations to a temporary directory. Neither script launches the shipping SwiftUI app, publishes a release, or manipulates user files; generated fixture and thumbnail directories are private temporary directories.

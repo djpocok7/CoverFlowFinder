@@ -29,6 +29,7 @@ struct MetadataColumnsRegression {
             do {
                 try columnModel()
                 try sorting()
+                try placeNames()
                 try await reading()
                 print("PASS")
                 exit(0)
@@ -84,6 +85,33 @@ struct MetadataColumnsRegression {
         try check(FileMetadataValue(.nan, text: "x") == nil, "NaN counts as missing")
     }
 
+    // MARK: - Place names
+
+    private static func placeNames() throws {
+        guard let names = PlaceNames.shared else { throw Failure(description: "PlaceNames.bin didn't load") }
+        func city(_ latitude: Double, _ longitude: Double) -> String? { names.place(latitude: latitude, longitude: longitude)?.city }
+        func country(_ latitude: Double, _ longitude: Double) -> String? { names.place(latitude: latitude, longitude: longitude)?.country }
+        try check(names.place(latitude: 47.4979, longitude: 19.0402)
+            == PlaceNames.Place(city: "Budapest", state: "Budapest", country: "Hungary"), "Budapest")
+        try check(city(47.5615, 19.0890) == "Budapest", "a city's outer district is the city")
+        try check(city(47.4619, 18.9585) == "Budaörs", "a town next to a big city is itself")
+        try check(city(13.729, 100.537) == "Bangkok" && city(1.362, 103.991) == "Singapore", "districts of a city are the city")
+        try check(country(40.054, 116.611) == "China", "country names")
+        // Ko Phi Phi isn't listed; the closest places are in three provinces
+        try check(names.place(latitude: 7.746, longitude: 98.778)
+            == PlaceNames.Place(city: nil, state: nil, country: "Thailand"), "far from towns, only what's certain")
+        try check(country(-33.8688, 151.2093) == "Australia" && country(40.7128, -74.0060) == "United States", "south and west")
+        try check(country(-16.79, 179.99) == "Fiji" && country(-16.79, -179.99) == "Fiji", "both sides of the date line")
+        try check(names.place(latitude: 30, longitude: -40) == nil, "nothing at sea")
+        try check(names.place(latitude: 0, longitude: 0) == nil, "0, 0 isn't a place")
+        try check(names.place(latitude: .nan, longitude: 500) == nil, "invalid coordinates")
+        for latitude in [-90.0, 90] { _ = names.place(latitude: latitude, longitude: 180) }
+        try check(PlaceNames(url: URL(fileURLWithPath: "/etc/hosts")) == nil, "a damaged file is refused")
+        let start = Date()
+        for step in 0..<1000 { _ = names.place(latitude: 45 + Double(step) / 500, longitude: 9) }
+        print("1000 lookups: \(String(format: "%.2f", Date().timeIntervalSince(start))) s")
+    }
+
     // MARK: - Files
 
     @MainActor
@@ -111,6 +139,11 @@ struct MetadataColumnsRegression {
         try check(movieValues[.cameraModel]?.text == "iPhone 15 Pro", "movie model")
         try check(movieValues[.software]?.text == "17.4", "movie software")
         try check(movieValues[.location]?.text == "47.49790° N, 19.04020° E", "movie location")
+        try check(movieValues[.city]?.text == "Budapest" && movieValues[.country]?.text == "Hungary", "movie city and country")
+        let movieInfo = await MediaMetadata(url: movie)
+        try check(movieInfo.locationInfo.first?.0 == "Place" && movieInfo.locationInfo.first?.1 == "Budapest, Hungary", "Get Info names a movie's place")
+        let photoInfo = await MediaMetadata(url: photo)
+        try check(photoInfo.locationInfo.first?.0 == "Place", "Get Info names a photo's place")
         try check(movieValues[.altitude]?.text == "105 m", "movie altitude")
         try check(movieValues[.dimensions]?.text == "64 × 48", "movie dimensions")
         try check(movieValues[.videoCodec]?.text == "H.264", "movie codec")

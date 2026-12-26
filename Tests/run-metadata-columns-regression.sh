@@ -8,4 +8,6 @@ metadata_test_build_dir=$(mktemp -d "${TMPDIR:-/tmp}/flowfinder-metadata-tests.X
 trap 'rm -rf "$metadata_test_build_dir"' EXIT
 source Tests/compile-regression.sh
 compile_regression Tests/MetadataColumnsRegression.swift "$metadata_test_build_dir/metadata-regression" "$metadata_test_build_dir"
+# A command-line tool's main bundle is its folder
+cp FlowFinder/Resources/PlaceNames.bin "$metadata_test_build_dir/"
 "$metadata_test_build_dir/metadata-regression"
